@@ -13,26 +13,13 @@
     font: 14px system-ui, sans-serif;
   }
   canvas { display: block; width: 100%; height: 100dvh; }
-  button {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    padding: 9px 15px;
-    border: 1px solid #88354a;
-    border-radius: 999px;
-    background: #230a13;
-    color: inherit;
-    cursor: pointer;
-  }
 </style>
 </head>
 <body>
 <canvas role="img" aria-label="Yasmin em caracteres brancos e cinza acima de um coração pulsante vermelho"></canvas>
-<button type="button">Pausar</button>
 <script>
   const canvas = document.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  const button = document.querySelector('button');
   const glyphs = '.:+*xo#@01';
   const points = [];
 
@@ -49,8 +36,7 @@
   let width, height, cell;
   let time = 0;
   let previous = null;
-  let frame = 0;
-  let running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function resize() {
     width = canvas.clientWidth;
@@ -134,23 +120,12 @@
     if (previous !== null) time += Math.min(now - previous, 50) / 1000;
     previous = now;
     draw();
-    frame = requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
   }
 
-  function syncPlayback() {
-    button.textContent = running ? 'Pausar' : 'Retomar';
-    cancelAnimationFrame(frame);
-    previous = null;
-    if (running) frame = requestAnimationFrame(animate);
-  }
-
-  button.addEventListener('click', () => {
-    running = !running;
-    syncPlayback();
-  });
   addEventListener('resize', resize);
   resize();
-  syncPlayback();
+  if (running) requestAnimationFrame(animate);
 </script>
 </body>
 </html>
